@@ -1,0 +1,38 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+
+development:
+  <<: *default
+  database: finmet_task_development
+  username: postgres 
+  password: postgress
+  host: 127.0.0.1
+  port: 5432
+  test:
+  <<: *default
+  database: finmet_task_test
+  username: postgres # Add credentials here too
+  password: postgress
+  host: 127.0.0.1
+  port: 5432
+production:
+  primary: &primary_production
+    <<: *default
+    database: finmet_task_production
+    username: finmet_task
+    password: <%= ENV["FINMET_TASK_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: finmet_task_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: finmet_task_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: finmet_task_production_cable
+    migrations_paths: db/cable_migrate

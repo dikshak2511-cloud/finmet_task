@@ -1,0 +1,13 @@
+<h1>Add Player</h1>
+
+<%= form_with model: @player do |f| %>
+  <p>
+    <%= f.label :name %><br>
+    <%= f.text_field :name, placeholder: "Enter player name" %>
+  </p>
+
+  <%= f.submit "Add", class: "btn" %>
+<% end %>
+
+<br>
+<%= link_to "Back", players_path %>

@@ -1,0 +1,22 @@
+<h1>Match History</h1>
+
+<table border="1" cellspacing="0" cellpadding="6">
+  <tr>
+    <th>Winner</th>
+    <th>Loser</th>
+    <th>Date</th>
+  </tr>
+
+  <% @matches.each do |match| %>
+    <tr>
+      <td><%= match.winner.name %></td>
+      <td><%= match.loser.name %></td>
+      <td><%= match.created_at.strftime("%b %d, %Y") %></td>
+    </tr>
+  <% end %>
+</table>
+
+<br>
+<%= link_to "Record New Match", new_match_path %> |
+<%= link_to "Players", players_path %> |
+<%= link_to "Leaderboard", leaderboard_path %>

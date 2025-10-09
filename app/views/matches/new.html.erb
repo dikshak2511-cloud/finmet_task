@@ -1,0 +1,18 @@
+<h1>Record Match Result</h1>
+
+<%= form_with model: @match do |f| %>
+  <p>
+    <%= f.label :winner_id, "Winner" %><br>
+    <%= f.collection_select :winner_id, @players, :id, :name, prompt: "Select winner" %>
+  </p>
+
+  <p>
+    <%= f.label :loser_id, "Loser" %><br>
+    <%= f.collection_select :loser_id, @players, :id, :name, prompt: "Select loser" %>
+  </p>
+
+  <%= f.submit "Save Match" %>
+<% end %>
+
+<br>
+<%= link_to "Back", matches_path %>
