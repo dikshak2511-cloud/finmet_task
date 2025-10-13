@@ -40,37 +40,44 @@ jobs:
       - name: Lint code
         run: bin\rubocop -f github
   test:
-    runs-on: ubuntu-latest
-    env:
-      DATABASE_URL: postgres://postgres:postgress@postgres:5432/finmet_task_test 
-      RAILS_ENV: test
+  runs-on: windows-latest
+  env:
+    RAILS_ENV: test
+    DATABASE_URL: postgres://postgres:postgress@localhost:5432/finmet_task_test
 
-    services:
-      postgres:
-        image: postgres:15-alpine
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgress
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+  steps:
+    - uses: actions/checkout@v4
 
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: .ruby-version
-          bundler-cache: true
+    - uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: .ruby-version
+        bundler-cache: true
 
-      - name: Run Rails tests
-        run: bundle exec rails db:create db:schema:load && bundle exec rails test
+    - name: Install Postgres
+      shell: powershell
+      run: choco install postgresql --yes
 
-      - name: Keep screenshots from failed system tests
-        uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: screenshots
-          path: tmp/screenshots
-          if-no-files-found: ignore
+    - name: Initialize Postgres data directory
+      shell: powershell
+      run: |
+        & 'C:\Program Files\PostgreSQL\15\bin\initdb.exe' -D 'C:\PostgreSQL\data' -U postgres -A password --pwfile=<(echo postgress)
+        & 'C:\Program Files\PostgreSQL\15\bin\pg_ctl.exe' start -D 'C:\PostgreSQL\data' -l 'C:\PostgreSQL\logfile'
+
+    - name: Create test database
+      shell: powershell
+      run: 'C:\Program Files\PostgreSQL\15\bin\createdb.exe'
+
+    - name: Install system dependencies
+      shell: powershell
+      run: choco install googlechrome -y
+
+    - name: Run Rails tests
+      run: bundle exec rails db:create db:schema:load && bundle exec rails test
+
+    - name: Keep screenshots from failed system tests
+      uses: actions/upload-artifact@v4
+      if: failure()
+      with:
+        name: screenshots
+        path: tmp\screenshots
+        if-no-files-found: ignore
