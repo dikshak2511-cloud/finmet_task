@@ -11,7 +11,7 @@ development:
   password: postgress
   host: 127.0.0.1
   port: 5432
-  test:
+test:
   <<: *default
   database: finmet_task_test
   username: postgres # Add credentials here too
