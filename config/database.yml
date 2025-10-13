@@ -18,6 +18,7 @@ development:
   password: postgress
   host: 127.0.0.1
   port: 5432
+  url: <%= ENV['DATABASE_URL'] %>
 production:
   primary: &primary_production
     <<: *default
