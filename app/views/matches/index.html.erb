@@ -5,13 +5,19 @@
     <th>Winner</th>
     <th>Loser</th>
     <th>Date</th>
+    <th>Action</th>
   </tr>
 
   <% @matches.each do |match| %>
     <tr>
-      <td><%= match.winner.name %></td>
-      <td><%= match.loser.name %></td>
+      <td><%= match.winner&.name %></td>
+      <td><%= match.loser&.name %></td>
       <td><%= match.created_at.strftime("%b %d, %Y") %></td>
+      <td>
+        <%= button_to "Delete", match_path(match), 
+              method: :delete, 
+              data: { confirm: "Are you sure you want to delete this match?" } %>
+      </td>
     </tr>
   <% end %>
 </table>

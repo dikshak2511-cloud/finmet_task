@@ -18,6 +18,12 @@ class MatchesController < ApplicationController
       render :new
     end
   end
+  
+  def destroy
+    match = Match.find(params[:id])
+    match.destroy
+    redirect_to matches_path, notice: "Match removed successfully."
+  end
 
   private
 

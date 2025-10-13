@@ -2,22 +2,25 @@ require "test_helper"
 
 class PlayersControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
-    get players_index_url
+    get players_url
     assert_response :success
   end
 
   test "should get new" do
-    get players_new_url
+    get new_player_url
     assert_response :success
   end
 
   test "should get create" do
-    get players_create_url
+    get players_url
     assert_response :success
   end
 
-  test "should get destroy" do
-    get players_destroy_url
-    assert_response :success
+  test "should destroy player" do
+    @player = players(:one)
+    assert_difference('Player.count', -1) do
+      delete player_url(@player)
+    end
+    assert_redirected_to players_url
   end
 end
